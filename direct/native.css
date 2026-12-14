@@ -1,0 +1,19 @@
+#tobyflow-loading-overlay,#tipCoffeeBtn,#headerAuth,#affiliateHeaderBtn,#languageBtn,#headerSupportBtn,#changelogBtn{display:none!important}
+#apiDialog{background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:14px;width:min(94vw,560px);max-height:90vh;overflow:auto;margin:auto;padding:16px;font:14px/1.5 "Segoe UI",sans-serif}
+#apiDialog::backdrop{background:#0009}
+#apiDialog [hidden]{display:none!important}
+#apiDialog label,#apiDialog h2{display:block;margin:10px 0}
+#apiDialog h2{font-size:16px}
+#apiDialog p{margin:8px 0;color:var(--text-secondary)}
+#apiDialog button,#apiDialog input,#apiDialog textarea,#apiDialog select{font:inherit;border:1px solid var(--border);color:inherit;background:var(--surface);border-radius:8px;padding:8px;margin:4px 0}
+#apiDialog :is(input:not([type=checkbox]),select,textarea,progress){display:block;width:100%}
+#apiDialog button{cursor:pointer;margin-right:4px}
+#apiDialog button:disabled{opacity:.5}
+#apiDialog .primary{background:var(--primary);color:var(--primary-foreground);width:100%;font-weight:bold}
+#closeApi{float:right}
+#apiDialog article{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--secondary);padding:10px;margin:8px 0;border-radius:10px}
+#apiDialog article :is(img,video){max-width:100%;display:block}
+#apiDialog :is(a,b),#apiDialog #notice{color:var(--primary)}
+#steps.dragging article>*{pointer-events:none}#steps b{display:inline-block;padding:6px;user-select:none}#steps.dragging article:hover{outline:1px solid var(--primary)}
+#refImagesPreview img{width:68px;height:68px;object-fit:cover;cursor:pointer}
+@media(max-width:460px){nav.tobyflow-tabs{overflow-x:auto;scrollbar-width:thin}}

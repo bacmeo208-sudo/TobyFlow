@@ -24,7 +24,7 @@ export async function start({inputs,mode,steps,cfg,mediaModel,send,parallel,retr
    }
    record.output=mode==='web'?await sendWeb(output,send):output;
    update('Hoàn tất');box.append('\n'+record.output);
-   if(record.file)fileView(box,record.file,id,urls)
+   if(record.file){fileView(box,record.file,id,urls);if(cfg.autoDownload)box.querySelector("a[download]").click()}
   }catch(e){
    record.error=signal.aborted?'Đã dừng':e.message;
    if(/^HTTP (401|403|404|429)/.test(e.message))halt=true;

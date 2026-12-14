@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlowDesk</title>
+  <title>Toby Flow</title>
   <!-- CSS -->
 <link rel="stylesheet" href="src/shared/template-badge.css">  <link rel="stylesheet" href="sidebar.css">
   <link rel="stylesheet" href="src/shared/custom-dialog.css">
@@ -24,10 +24,10 @@
   <link rel="stylesheet" href="sidebar-light.css">
   <link rel="stylesheet" href="src/motion/motion-modal-glass.css">
 <link rel="stylesheet" href="src/shared/media-viewer.css">
-
-<link rel="stylesheet" href="direct/panel.css"></head>
-<body><template id="original">
-
+<script src="src/core/MotionRunnerHostRegistry.js"></script>
+</head>
+<body data-tf-rev="b7f3a91c">
+<script src="src/motion/MotionSidebarRunner.js"></script>
 <!-- Loading Overlay -->
 <div id="tobyflow-loading-overlay" class="tobyflow-loading-overlay tf-c4e82d">
   <div class="tobyflow-loading-content">
@@ -47,26 +47,26 @@
 <!-- Mini-i18n cho loading + connecting overlay (hiển thị TRƯỚC khi I18n class load).
      File riêng (không inline) vì Chrome MV3 CSP `script-src 'self'` block inline scripts.
      Default render = English; sau callback chrome.storage update theo locale user. -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<script src="src/core/LocalMediaStorage.js"></script>
+<script src="src/core/LocalMediaCapabilityBarrier.js"></script>
+<script src="src/core/LocalStorageProtection.js"></script>
+<script src="src/core/LocalStorageContext.js"></script>
+<script src="src/core/McpLocalMediaStorage.js"></script>
+<script src="src/core/WorkflowLocalMediaStorage.js"></script>
+<script src="src/core/MotionLocalMediaStorage.js"></script>
+<script src="src/core/MotionReferenceLocalMediaStorage.js"></script>
+<script src="src/core/GenBatchLocalMediaStorage.js"></script>
+<script src="src/core/MuseIncomingMediaWriter.js"></script>
+<script src="src/core/MuseLocalMediaStorage.js"></script>
+<script src="src/core/ProviderWebLocalMediaStorage.js"></script>
+<script src="src/core/LibraryLocalMediaStorage.js"></script>
+<script src="src/core/LibraryOriginalMediaStore.js"></script>
+<script src="src/core/FlowLocalMediaStorage.js"></script>
+<script src="src/core/LocalMediaDownloadDelivery.js"></script>
+<script src="src/core/MediaEngineContract.js"></script>
+<script src="src/core/MediaEngineRouter.js"></script>
+<script src="loading-i18n.js"></script>
+<script src="clone-detected-i18n.js"></script>
 
 <!-- Offline Banner (I-2) - deprecated, replaced by overlay -->
 <div class="tobyflow-offline-banner hidden" id="tobyflow-offline-banner" data-i18n="dialog.offlineBanner">Offline - using local data</div>
@@ -128,7 +128,8 @@
     <h3 class="tobyflow-offline-title" data-i18n="dialog.offline">Server Connection Lost</h3>
     <p class="tobyflow-offline-desc" data-i18n="dialog.offlineDescription">Unable to connect to Toby server. Please try again later.</p>
     <div class="tobyflow-offline-actions">
-      <button type="button" class="tobyflow-offline-devices-btn" id="tobyflow-offline-devices-btn" data-config-manage-devices>
+      <a href="api.html" class="tobyflow-offline-devices-btn" style="text-decoration:none">API riêng</a>
+            <button type="button" class="tobyflow-offline-devices-btn" id="tobyflow-offline-devices-btn" data-config-manage-devices>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
         <span data-i18n="configAccess.devices">Manage devices</span>
       </button>
@@ -187,6 +188,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
             <div class="tobyflow-settings-menu" id="settingsMenu">
+              <a href="api.html#settings" class="tobyflow-settings-menu-item" style="color:var(--primary);text-decoration:none">API riêng</a>
               <!-- Settings -->
               <button class="tobyflow-settings-menu-item" id="openSettingsBtn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -303,6 +305,7 @@
             </button>
           </div>
           <div class="login-modal-body">
+            <a href="api.html#settings" class="tobyflow-settings-menu-item" style="color:var(--primary);text-decoration:none">API riêng</a>
             <!-- Login Form -->
             <div id="loginForm">
               <div class="login-field">
@@ -2787,266 +2790,239 @@ flying in space"
 
 <!-- JS modules (same order as old manifest.json content_scripts) -->
 <!-- i18n: Server-only — src/i18n/*.js kept for authoring, NOT loaded at runtime -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<script src="src/core/utils.js"></script>
+<script src="src/core/IdGenerator.js"></script>
+<script src="src/core/EventBus.js"></script>
+<script src="src/core/ApiBaseConfig.js"></script>
+<script src="src/core/ServerHealthCheck.js"></script>
+<script src="src/core/ExecutionConfig.js"></script>
+<script src="src/core/StorageMigration.js"></script>
+<script src="src/core/errors/ConfigRequiredError.js"></script>
+<script src="src/core/errors/ConfigErrorHandler.js"></script>
+<script src="src/core/RequestSigner.js"></script>
+<script src="src/core/ConfigAccessUI.js"></script>
+<script src="src/core/ProviderConfigManager.js"></script>
+<script src="src/core/flow/FlowPageDriver.js"></script>
+<script src="src/core/flow/FlowDriverRegistry.js"></script>
+<script src="src/core/flow/drivers/v2/FlowV2Editor.js"></script>
+<script src="src/core/flow/drivers/v2/FlowV2GenerationSettings.js"></script>
+<script src="src/core/flow/drivers/v2/FlowV2PageSettings.js"></script>
+<script src="src/core/flow/drivers/v2/FlowV2TileResolver.js"></script>
+<script src="src/core/flow/drivers/v2/FlowV2ComponentPicker.js"></script>
+<script src="src/core/flow/drivers/v2/FlowV2MediaMenu.js"></script>
+<script src="src/core/flow/drivers/FlowV2Driver.js"></script>
+<script src="src/core/ProviderMeta.js"></script>
+<script src="src/core/ModelRegistry.js"></script>
+<script src="src/core/ModelPresentationRegistry.js"></script>
+<script src="src/core/VoiceRegistry.js"></script>
+<script src="src/shared/VoiceSelectModal.js"></script>
+<script src="src/core/VoicePicker.js"></script>
+<script src="src/core/CharacterRegistry.js"></script>
+<script src="src/shared/CharacterSelectModal.js"></script>
+<script src="src/core/CharacterPicker.js"></script>
+<script src="src/core/LocationCache.js"></script>
+<script src="src/core/DomSelectorHelper.js"></script>
+<script src="src/core/AppUrlConfig.js"></script>
+<script src="src/core/SystemConfig.js"></script>
+<script src="src/core/ExtensionUpdateNotice.js"></script>
+<script src="src/core/ValidationRules.js"></script>
+<script src="src/core/LocalStorage.js"></script>
+<script src="src/core/AuthManager.js"></script>
+<script src="src/core/CreditWalletPanel.js"></script>
+<script src="src/core/ApiConnectionsPanel.js"></script>
+<script src="src/core/ExtensionDeviceManager.js"></script>
+<script src="src/core/FeatureGate.js"></script>
+<script src="src/core/WatermarkClient.js"></script>
+<script src="src/core/ConfigVersionPoller.js"></script>
+<script src="src/core/TrialGate.js"></script>
+<script src="src/core/ExecutionGate.js"></script>
+
+
+<script src="src/core/errors/QuotaErrorHandler.js"></script>
+<script src="src/core/RequestCoalescer.js"></script>
+<script src="src/core/ApiStorage.js"></script>
+<script src="src/core/StorageManager.js"></script>
+<script src="src/core/BlobUrlManager.js"></script>
+<script src="src/core/ThumbnailCache.js"></script>
+<script src="src/core/PendingUploadStore.js"></script>
+<script src="src/core/WorkflowMuseVideoStore.js"></script>
+<script src="src/core/LocalMediaSyncWindow.js"></script>
+<script src="src/core/TileCache.js"></script>
+<script src="src/core/TileResolver.js"></script>
+<script src="src/core/AlbumStore.js"></script>
+<script src="src/core/ImageStore.js"></script>
+<script src="src/core/ImageNameRegistry.js"></script>
+<script src="src/core/MentionParser.js"></script>
+<script src="src/core/FileUploader.js"></script>
+<script src="src/core/MediaRegistry.js"></script>
+<script src="src/core/SseBroadcastManager.js"></script>
+<script src="src/core/SseClient.js"></script>
+<script src="src/core/UsageSync.js"></script>
+<script src="src/core/TelegramExecutor.js"></script>
+<script src="src/core/McpExecutionJournal.js"></script>
+<script src="src/core/FlowDownloadMediaStore.js"></script>
+<script src="src/core/WorkflowMediaBoundary.js"></script>
+<script src="src/core/McpExecutor.js"></script>
+<script src="src/core/I18n.js"></script>
+<script src="src/core/NotificationManager.js"></script>
+<script src="src/core/NotificationBell.js"></script>
+<script src="src/core/NotificationPanel.js"></script>
+<script src="src/core/NotificationModal.js"></script>
+<script src="src/core/RetryHelper.js"></script>
+<script src="src/core/ExecutionLock.js"></script>
+<script src="src/core/FlowV2CorrelationProtocol.js"></script>
+<script src="src/core/FlowV2CorrelationBroker.js"></script>
+<script src="src/core/flow-api/FlowApiTelemetry.js"></script>
+<script src="src/core/QueueItem.js"></script>
+<script src="src/core/Job.js"></script>
+
+<script src="src/core/EditorExecutor.js"></script>
+<script src="src/core/TileMonitor.js"></script>
+<script src="src/core/DownloadExecutor.js"></script>
+<script src="src/core/FlowWebRecovery.js"></script>
+<script src="src/core/RefImageAssignment.js"></script>
+<script src="src/core/PromptQueue.js"></script>
+<script src="src/core/ExecutionTracker.js"></script>
+<script src="src/core/TrackerRegenProjection.js"></script>
+<script src="src/core/PipelineFooter.js"></script>
+<script src="src/core/QueueMonitor.js"></script>
+<script src="src/core/VideoFrameExtractor.js"></script>
+<script src="src/core/WorkflowSingleNodeSession.js"></script>
+  <script src="src/motion/MotionMergeTask.js"></script>
+<script src="src/motion/MotionResolutionPolicy.js"></script>
+<script src="src/core/WorkflowVideoMerge.js"></script>
+<script src="src/core/WorkflowRunTiming.js"></script>
+<script src="src/core/WorkflowExecutor.js"></script>
+<script src="src/core/ServerWorkflowRunner.js"></script>
+<script src="src/core/AnnouncementManager.js"></script>
+<script src="src/core/BatchQueue.js"></script>
+<script src="src/core/GenBatchQueueStore.js"></script>
+<script src="src/core/LocalStorageUsage.js"></script>
+<script src="src/core/ProviderWebQueueStore.js"></script>
+<script src="src/core/ProviderWebScheduler.js"></script>
+<script src="src/core/BatchListPreviewCache.js"></script>
+<script src="src/core/ProviderWebBatchView.js"></script>
+<script src="src/core/GenBatchScheduler.js"></script>
+<script src="src/core/GenBatchDraftBuilder.js"></script>
+<script src="src/core/GenBatchAdmission.js"></script>
+<script src="src/core/GenBatchListModal.js"></script>
+<script src="src/core/FlowUuidGateway.js"></script>
+  <script src="src/core/FlowUploadFilename.js"></script>
+  <script src="src/core/MessageBridge.js"></script>
+<script src="src/core/ProviderTabLock.js"></script>
+<script src="src/core/ChatGPTSession.js"></script>
+<script src="src/core/ChatGPTConfig.js"></script>
+<script src="src/core/GrokSession.js"></script>
+<script src="src/core/MuseSession.js"></script>
+<script src="src/core/GrokConfig.js"></script>
+<script src="src/core/GeminiSession.js"></script>
+<script src="src/core/providers/AIProviderAdapter.js"></script>
+<script src="src/core/providers/FlowAdapter.js"></script>
+<script src="src/core/providers/ChatGPTAdapter.js"></script>
+<script src="src/core/providers/GrokAdapter.js"></script>
+<script src="src/core/providers/MuseAdapter.js"></script>
+<script src="src/core/providers/GeminiAdapter.js"></script>
+<script src="src/core/providers/ProviderRegistry.js"></script>
 <!-- FLOW_API_BRIDGE_PLAN — Flow API direct mode (TobyBridge) -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<script src="src/core/BridgeClient.js"></script>
+<script src="src/core/MuseApiMediaStore.js"></script>
+<script src="src/core/MuseApiFacade.js"></script>
+<script src="src/core/MuseVideoContinuity.js"></script>
+<script src="src/core/MuseApiBatchRunner.js"></script>
+<script src="src/core/providers/FlowApiAdapter.js"></script>
+<script src="src/core/flow-api/FlowApiDriverError.js"></script>
+<script src="src/core/flow-api/FlowApiV1Driver.js"></script>
+<script src="src/core/flow-api/FlowApiV2CheckpointStore.js"></script>
+<script src="src/core/flow-api/FlowApiV2Driver.js"></script>
+<script src="src/core/flow-api/FlowApiDriverResolver.js"></script>
+<script src="src/core/flow-api/FlowApiDownloadRetry.js"></script>
+<script src="src/core/flow-api/FlowApiFacade.js"></script>
+<script src="src/core/flow-api/FlowApiSessionCoordinator.js"></script>
+<script src="src/core/FlowBridgeStatusDot.js"></script>
+<script src="src/core/ImmediateUploader.js"></script>
+<script src="src/capture/ScreenCapture.js"></script>
+<script src="src/queue/QueuePanel.js"></script>
+<script src="src/shared/SmartTooltip.js"></script>
+<script src="src/shared/MentionMenu.js"></script>
+<script src="src/shared/MentionChips.js"></script>
+<script src="src/shared/ProviderBrandIcons.js"></script>
+<script src="src/shared/FlowPreflightPresentation.js"></script>
+<script src="src/shared/ProviderTabScroll.js"></script>
+<script src="src/shared/CustomDialog.js"></script>
+<script src="src/shared/FlowCookieRecovery.js"></script>
 <!-- Image cleanup runs in background. The video client loads the pixel module here only for in-page processing. -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<script src="vendor/mediabunny.js"></script>
+<script src="src/core/VideoWatermarkRemover.js"></script>
+<script src="src/core/VideoWmClient.js"></script>
+<script src="src/core/NativeVideoWatermarkHost.js"></script>
+<script src="src/shared/WatermarkToolModal.js"></script>
+<script src="src/shared/VideoSplitTool.js"></script>
+<script src="src/shared/ImagePickerModal.js"></script>
+<script src="src/shared/StyleSelectModal.js"></script>
+<script src="src/shared/DownloadHelper.js"></script>
+<script src="src/shared/ProjectHelper.js"></script>
+<script src="src/shared/ProjectDataManager.js"></script>
+<script src="src/shared/PlanContentRenderer.js"></script>
+<script src="src/albums/AlbumList.js"></script>
+<script src="src/albums/AlbumCreateModal.js"></script>
+<script src="src/photos/PhotosTab.js"></script>
+<script src="src/settings/StorageSettings.js"></script>
+<script src="src/history/GenerationHistory.js"></script>
+<script src="src/history/HistoryTab.js"></script>
+<script src="src/snippets/UserPromptsManager.js"></script>
+<script src="src/snippets/SnippetsPanel.js"></script>
+<script src="src/templates/TemplatesTab.js"></script>
+<script src="src/prompts/MyPromptsTab.js"></script>
+<script src="src/multi-task/TaskList.js"></script>
+<script src="src/multi-task/TaskModal.js"></script>
+<script src="src/multi-task/MultiTaskTab.js"></script>
+<script src="src/shared/MediaViewer.js"></script>
+<script src="src/core/workflow/WorkflowGroupReferencePreflight.js"></script>
+<script src="src/core/workflow/WorkflowNodeCatalog.js"></script>
+<script src="src/core/workflow/WorkflowNodePolicy.js"></script>
+<script src="src/core/workflow/WorkflowResultDownload.js"></script>
+<script src="src/workflow/generated/WorkflowNativePresentation.js"></script>
+<script src="src/shared/RatioSelectIcons.js"></script>
+<script src="src/shared/WorkflowExportHelper.js"></script>
+<script src="src/workflow/WorkflowList.js"></script>
+<script src="src/workflow/WorkflowTemplateList.js"></script>
 <!-- [Affiliate Creator Page] Publish + manage community template từ sidebar -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</template><main>
-<section>
-<div class="row"><h2>Đầu vào</h2><i data-original="importTxtBtn"></i></div><input hidden type="file" accept=".txt" id="txt">
-<label>Đầu ra<select id="kind"><option value="text">Văn bản</option><option value="image">Ảnh · Gemini</option><option value="video">Video · Gemini</option><option value="web">Gửi đến tab đang mở</option></select></label>
-<div id="web" hidden><p>Mở khung nhập trống trên Google Flow, ChatGPT, Gemini, Grok hoặc Muse. Mỗi lần gửi một yêu cầu trên tab đang mở. Xem kết quả tại trang đó.</p><label><input type="checkbox" id="autoSend"> Bấm gửi sau khi điền</label></div><div id="media" hidden><label>Model tạo nội dung<input id="mediaModel"></label>
-<label><input type="checkbox" id="chain"> Chạy Workflow văn bản trước khi tạo</label>
-<p>Mặc định mỗi dòng được gửi trực tiếp đến model tạo ảnh hoặc video. Kết quả được lưu cục bộ trong Lịch sử.</p></div>
-<label>Mỗi dòng là một tác vụ<i data-original="promptsArea"></i></label>
-<div class="row"><label>Song song<select id="parallel"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Thử lại<select id="retry"><option>0</option><option>1</option><option>2</option><option>3</option></select></label></div><p id="summary"></p><i data-original="startBtn"></i>
-<p>Mỗi bước gửi một yêu cầu đến nhà cung cấp đã chọn và có thể phát sinh phí API. Giữ bảng này mở khi chạy.</p>
-</section>
-<section><h2>Workflow · Kéo để đổi thứ tự</h2><p>Bước đầu nhận từng dòng đầu vào. Các bước sau nhận kết quả bước trước. Đặt {{input}} tại vị trí cần chèn hoặc để nội dung tự nối ở cuối.</p>
-<div id="steps"></div><button id="add">＋ Thêm bước</button> <button id="example">Nạp mẫu 2 bước</button><button id="saveTpl">Lưu mẫu</button><button id="exportFlow">Xuất</button><button id="loadFlow">Nhập</button><input type="file" id="flowFile" accept=".json" hidden></section>
-<section><h2>Hàng đợi</h2><p id="status">Chưa có tác vụ.</p><progress id="bar" max="1" value="0"></progress>
-<button id="stop" disabled>Dừng</button> <button id="save" disabled>Xuất JSON</button><div id="jobs"></div></section>
-<section><h2>Kết nối API</h2>
-<label>Nhà cung cấp<select id="provider"></select></label>
-<label>Model văn bản<input id="model" spellcheck="false"></label>
-<label>API key<input type="password" id="secret" placeholder="Dán khóa của bạn" autocomplete="off"></label>
-<label><input type="checkbox" id="remember"> Ghi nhớ khóa trên máy này</label>
-<p>Nếu bật, khóa được lưu cục bộ, không mã hóa riêng. Không bật trên máy dùng chung. Nếu tắt, khóa chỉ lưu trong phiên trình duyệt.</p>
-<button id="connect" class="primary">Lưu và bắt đầu</button><button id="forget">Xóa khóa</button>
-<p id="notice" role="status"></p><p>Chỉ lưu một kết nối. Chọn Gemini để tạo ảnh và video. Nội dung gửi trực tiếp đến nhà cung cấp. Lưu khóa chưa xác nhận hạn mức hoặc quyền dùng model.</p></section>
-<section><h2>Mẫu workflow</h2><div id="templates"></div></section>
-<section><h2>Album</h2><button id="newAlbum">＋ Tạo album</button><div id="albums"></div></section>
-<section><h2>Lịch sử trên máy</h2><button id="clearAll">Xóa lịch sử</button><div id="records"></div></section>
-<section><h2>AI Agent</h2><label>Vai trò và nguyên tắc<textarea id="role" rows="4" placeholder="Bạn là biên tập viên video…"></textarea></label><label>Yêu cầu<textarea id="goal" rows="4" placeholder="Lập quy trình viết kịch bản 30 giây…"></textarea></label><button class="primary" id="plan">Đề xuất workflow</button><p id="planStatus"></p><div id="proposal"></div></section></main>
-<script src="src/core/EventBus.js"></script><script src="src/core/AlbumStore.js"></script><script src="src/core/RetryHelper.js"></script><script src="src/core/BatchQueue.js"></script><script src="src/shared/WorkflowExportHelper.js"></script><script type="module" src="direct/panel.mjs"></script></body>
+<script src="src/creator/generated/CreatorTemplateMediaPolicy.js"></script>
+<script src="src/core/workflow/WorkflowTemplateAssetUpload.js"></script>
+<script src="src/core/workflow/WorkflowCreatorEligibility.js"></script>
+<script src="src/workflow/ShareWorkflowModal.js"></script>
+<script src="src/workflow/SharedWorkflowOverlay.js"></script>
+<script src="src/workflow/WorkflowTab.js"></script>
+<script src="src/chat/PromptAssistantModal.js"></script>
+<script src="src/core/GenTabDirectBatch.js"></script>
+<script src="src/prompts/GenTab.js"></script>
+<script src="src/core/SidebarManager.js"></script>
+<script src="src/core/MotionArtifactStore.js"></script>
+<script src="src/motion/MotionRunJournal.js"></script>
+<script src="src/motion/MotionProjectReset.js"></script>
+<script src="src/core/LocalMediaChunks.js"></script>
+<script src="src/core/LocalMediaImportStore.js"></script>
+<script src="src/motion/MotionLocalReferences.js"></script><script src="src/motion/MotionBulkReferences.js"></script>
+<script src="src/motion/MotionProjectCleanup.js"></script>
+<script src="src/motion/MotionBatchSnapshot.js"></script>
+<script src="src/motion/MotionSplitPolicy.js"></script>
+<script src="src/motion/MotionBatchPreflight.js"></script>
+<script src="src/motion/MotionCharacterReferences.js"></script>
+<script src="src/motion/MotionFlowQueueRequest.js"></script>
+<script src="src/motion/MotionBulkCreator.js"></script>
+<script src="src/motion/MotionBulkVideoPicker.js"></script>
+<script src="src/motion/MotionReferencePreparation.js"></script><script src="src/motion/MotionBulkReferencePicker.js"></script>
+<script src="src/motion/MotionBulkModal.js"></script>
+<script src="src/motion/MotionFailureNotice.js"></script><script src="src/motion/MotionStudioList.js"></script><script src="src/motion/MotionTemplateSource.js"></script><script src="src/motion/MotionTemplateLibrary.js"></script><script src="src/motion/MotionTemplateTab.js"></script><script src="src/store/StoreTab.js"></script>
+<script src="src/app.js"></script>
+<script src="boot.js"></script>
+<script src="src/motion/MotionFlowUpload.js"></script>
+<script src="src/core/NativeAlbumPicker.js"></script><script src="src/core/EditorUpdateStatus.js"></script><script src="src/core/DashboardGenerate.js"></script><script src="src/core/WorkflowSpaceHealth.js"></script>
+<script src="src/core/generated/WorkflowSpaceQueuePresentation.js"></script>
+<script src="src/core/WorkflowSpaceQueue.js"></script>
+<script src="src/core/generated/WorkflowSpaceErrorPresentation.js"></script>
+<script src="src/core/WorkflowSpaceRuntimeRelay.js"></script>
+<script src="src/motion/MotionHealthPolicy.js"></script>
+<script src="src/motion/MotionStudioHealth.js"></script><script src="src/core/TobyStudioSidebar.js"></script>
+</body>
 </html>

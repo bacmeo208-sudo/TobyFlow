@@ -3,12 +3,12 @@ export const providers={
  Gemini:['https://generativelanguage.googleapis.com/v1beta/openai','gemini-2.5-flash'],
  Grok:['https://api.x.ai/v1','grok-3-mini']
 };
-export async function mediaRequest({provider,key,kind,model,input,signal,request=fetch}){
+export async function mediaRequest({provider,key,kind,model,input,signal,refs=[],ratio,request=fetch}){
  if(provider!=='Gemini'||!key||!model||!['image','video'].includes(kind))throw Error('Cần kết nối Gemini và model phù hợp.');
  const res=await request('https://generativelanguage.googleapis.com/v1beta/interactions',{
   method:'POST',redirect:'error',credentials:'omit',signal:AbortSignal.any([signal,AbortSignal.timeout(600000)]),
   headers:{'x-goog-api-key':key,'Api-Revision':'2026-05-20','Content-Type':'application/json'},
-  body:JSON.stringify({model,input:[{type:'text',text:input}]})
+  body:JSON.stringify({model,input:[{type:'text',text:ratio?input+'\nAspect ratio: '+ratio:input},...refs]})
  });
  if(!res.ok)throw Error('HTTP '+res.status+' · Kiểm tra khóa, model và hạn mức Gemini.');
  const data=await res.json();
