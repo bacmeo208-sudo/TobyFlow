@@ -1,0 +1,1 @@
+window.EditorUpdateStatus={async read(){let bridge=null;try{bridge=await window.BridgeClient?.ping?.()}catch(_){}return{extension:{current:chrome.runtime.getManifest().version,latest:window.SystemConfig?.get?.("tobyflow_version")||null},bridge:{current:bridge?.installed===true?bridge.version||null:null,latest:window.SystemConfig?.get?.("bridge_min_version")||null}}}};

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- [Audit 2026-07-07] Trang loading popup web mode — hiển thị TỨC THÌ khi mở cửa sổ (parity extension),
+     trước khi navigate sang labs.toby.vn (Inertia boot + fetch mất vài trăm ms). -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TobyFlow</title>
+  <style>
+    body { margin: 0; display: grid; min-height: 100vh; place-content: center; justify-items: center; background: #0d0d0e; }
+    .spinner { box-sizing: border-box; width: 40px; height: 40px; border: 3px solid #ffffff20; border-top-color: #ccff00; border-radius: 50%; animation: spin .8s linear infinite; }
+    #workflow { display: none; margin: 12px 0 0; color: #b4b4bc; font: 500 14px/1.4 system-ui, sans-serif; }
+    #workflow:target { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="spinner" role="status" aria-busy="true" aria-label="Loading…"></div>
+  <p id="workflow" data-workflow-opening-label>Opening Workflow</p>
+  <script src="src/core/LocalMediaCapabilityBarrier.js"></script>
+  <script src="src/core/WorkflowOpeningLabel.js"></script>
+</body>
+</html>

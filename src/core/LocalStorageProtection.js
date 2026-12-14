@@ -1,0 +1,1 @@
+(function(root){"use strict";if(!root.document||!root.LocalMediaStorage?.storageProtectionForOrigin)return;root.LocalStorageProtection=root.LocalMediaStorage.storageProtectionForOrigin()})(globalThis);

@@ -1,0 +1,1 @@
+class MotionProjectName{static async save({name,...options}){if(typeof name!=="string"||!name.trim()||name.trim().length>160)throw new Error("MOTION_PROJECT_NAME_INVALID");const requested=name.trim();return MotionProjectMutation.run({...options,payload:{name:requested},unchanged:current=>current.name===requested})}}globalThis.MotionProjectName=MotionProjectName;
