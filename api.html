@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TobyFlow · API riêng</title>
+  <title>Kiên • AI Workflow</title>
   <!-- CSS -->
 <link rel="stylesheet" href="src/shared/template-badge.css">  <link rel="stylesheet" href="sidebar.css">
   <link rel="stylesheet" href="src/shared/custom-dialog.css">
@@ -148,7 +148,7 @@
           <div class="tobyflow-header-logo">
             <img src="icons/icon-32.png" alt="Toby Flow">
           </div>
-          <span class="tobyflow-header-title">Toby Flow</span>
+          <span class="tobyflow-header-title">Kiên</span>
           <span class="tobyflow-user-plan-badge hidden" id="userPlanBadge" data-plan="free" data-i18n-title="settings.planBadgeTooltip" title="Plan &amp; quota">Free</span>
         </div>
         <div class="tobyflow-header-actions">
@@ -384,7 +384,7 @@
             <h3>
               <svg class="affiliate-modal-title-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Affiliate"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8M16.5 8a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8"/></svg>
               <span data-i18n="affiliate.menuTitle">Referral & Affiliate</span>
-              <a class="affiliate-modal-info-link" href="https://labs.toby.vn/affiliate" target="_blank" rel="noopener" data-i18n-tooltip="affiliate.learnMore" data-tooltip-pos="bottom" aria-label="Affiliate info">
+              <a class="affiliate-modal-info-link" hidden target="_blank" rel="noopener" data-i18n-tooltip="affiliate.learnMore" data-tooltip-pos="bottom" aria-label="Affiliate info">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
               </a>
             </h3>
@@ -443,7 +443,7 @@
               <input type="checkbox" id="affApplyTerms" style="margin-top:2px;flex-shrink:0;cursor:pointer;" />
               <span>
                 <span data-i18n="affiliate.apply.termsPre">I agree to the</span>
-                <a href="https://labs.toby.vn/affiliate" target="_blank" rel="noopener" style="color:#FFD700;text-decoration:underline;" data-i18n="affiliate.apply.termsLink">Affiliate Program Terms</a>
+                <a hidden target="_blank" rel="noopener" style="color:#FFD700;text-decoration:underline;" data-i18n="affiliate.apply.termsLink">Affiliate Program Terms</a>
               </span>
             </label>
           </div>
@@ -3032,7 +3032,7 @@ flying in space"
 <p>Mỗi bước gửi một yêu cầu đến nhà cung cấp đã chọn và có thể phát sinh phí API. Giữ bảng này mở khi chạy.</p>
 </section><section class="api-section" id="direct-1" hidden><h2>Workflow · Kéo để đổi thứ tự</h2><p>Bước đầu nhận từng dòng đầu vào. Các bước sau nhận kết quả bước trước. Đặt {{input}} tại vị trí cần chèn hoặc để nội dung tự nối ở cuối.</p>
 <div id="steps"></div><button id="add">＋ Thêm bước</button> <button id="example">Nạp mẫu 2 bước</button><button id="saveTpl">Lưu mẫu</button><button id="exportFlow">Xuất</button><button id="loadFlow">Nhập</button><input type="file" id="flowFile" accept=".json" hidden></section><section class="api-section" id="direct-2" hidden><h2>Hàng đợi</h2><p id="status">Chưa có tác vụ.</p><progress id="bar" max="1" value="0"></progress>
-<button id="stop" disabled>Dừng</button> <button id="save" disabled>Xuất JSON</button><div id="jobs"></div></section><section class="api-section" id="direct-3" hidden><h2>Kết nối API</h2><a id="fullUI" href="sidebar.html" hidden>Trở về TobyFlow</a>
+<button id="stop" disabled>Dừng</button> <button id="save" disabled>Xuất JSON</button><div id="jobs"></div></section><section class="api-section" id="direct-3" hidden><h2>Kết nối API</h2>
 <label>Nhà cung cấp<select id="provider"></select></label>
 <label>Model văn bản<input id="model" spellcheck="false"></label>
 <label>API key<input type="password" id="secret" placeholder="Dán khóa của bạn" autocomplete="off"></label>

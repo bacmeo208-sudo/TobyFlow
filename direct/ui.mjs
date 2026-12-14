@@ -20,7 +20,7 @@ async function images(files){
  preview()
 }
 export function wire(show){
- el('fullUI').hidden=chrome.runtime.getManifest().background.service_worker!=='background.js';const keys=['gen','workflow','tasks','tools','templates','photos','history','studio'];
+ const keys=['gen','workflow','tasks','tools','templates','photos','history','studio'];
  const tabs=keys.map((k,i)=>{
  const b=document.querySelector('nav.tobyflow-tabs [data-tab="tab-'+k+'"]:not(#tabStoreBtn)');
  b.onclick=()=>show(i);return b

@@ -17,3 +17,5 @@
 #steps.dragging article>*{pointer-events:none}#steps b{display:inline-block;padding:6px;user-select:none}#steps.dragging article:hover{outline:1px solid var(--primary)}
 #refImagesPreview img{width:68px;height:68px;object-fit:cover;cursor:pointer}
 @media(max-width:460px){nav.tobyflow-tabs{overflow-x:auto;scrollbar-width:thin}}
+
+.tobyflow-header .tobyflow-header-title{display:inline!important;visibility:visible;opacity:1}
