@@ -20,9 +20,18 @@ const {steps=['Trả lời yêu cầu sau: {{input}}'],provider='Gemini',models=
 const select=el('provider'),model=el('model'),secret=el('secret');
 for(const name of Object.keys(providers)) select.add(new Option(name,name));
 select.value=provider;
-const saved=(await local.get(vault))[vault];
-let auth=(await session.get(vault))[vault]||saved;
-el('remember').checked=!!saved;
+const slot=name=>vault+':'+name;
+const names=Object.keys(providers).map(slot);
+for(const store of [local,session]){
+ const old=(await store.get(vault))[vault];
+ if(old?.key&&Object.hasOwn(providers,old.provider)){
+  const id=slot(old.provider);
+  if(!(await store.get(id))[id])await store.set({[id]:old});
+  await store.remove(vault);
+ }
+}
+const remembered=await local.get(names),temporary=await session.get(names);
+let auth;
 const kind=el('kind'),urls=[];
 function refreshMode(){
  el('web').hidden=kind.value!=='web';el('media').hidden=['web','text'].includes(kind.value);
@@ -36,6 +45,11 @@ function summary(){updateCounts();
 }
 el('promptsArea').oninput=summary;draw(steps);refreshMode();
 function config(){
+ const id=slot(select.value);
+ auth=temporary[id]||remembered[id];
+ el('remember').checked=!!remembered[id];
+ el('forget').textContent='Xóa khóa '+select.value;
+
  secret.value='';model.value=models[select.value]||providers[select.value][1];
  el('notice').textContent=auth?.provider===select.value?'Đã có khóa cho kết nối này.':'Chưa lưu khóa cho nhà cung cấp này.';
  summary();
@@ -45,10 +59,18 @@ el('connect').onclick=async()=>{
  const name=select.value,key=secret.value.trim()||(auth?.provider===name?auth.key:'');
  if(!key||!model.value.trim()){el('notice').textContent='Nhập API key và model.';return}
  auth={provider:name,key};models[name]=model.value.trim();
- if(el('remember').checked){await local.set({[vault]:auth});await session.remove(vault)}
- else{await local.remove(vault);await session.set({[vault]:auth})}await local.set({provider:name,models});config();show(0);
+ const id=slot(name),persist=el('remember').checked;
+ const dest=persist?local:session,other=persist?session:local;
+ await dest.set({[id]:auth});await other.remove(id);
+ delete remembered[id];delete temporary[id];
+ (persist?remembered:temporary)[id]=auth;
+ await local.set({provider:name,models});config();show(0);
 };
-el('forget').onclick=async()=>{auth=null;await Promise.all([local.remove(vault),session.remove(vault)]);el('remember').checked=false;config()};
+el('forget').onclick=async()=>{
+ const id=slot(select.value);
+ await Promise.all([local.remove(id),session.remove(id)]);
+ delete remembered[id];delete temporary[id];config();
+};
 el('importTxtBtn').onclick=()=>el('txt').click();
 el('txt').onchange=async()=>{
  const file=el('txt').files[0];if(!file)return;
@@ -61,7 +83,7 @@ el('save').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)],{type:'application/json'}));a.download='FlowDesk.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 };
 async function settings(){
- auth=(await session.get(vault))[vault]||(await local.get(vault))[vault];
+ const id=slot(select.value);auth=(await session.get(id))[id]||(await local.get(id))[id];
  if(!auth||auth.provider!==select.value||secret.value||model.value.trim()!==models[select.value]){show(3);el('notice').textContent='Lưu cấu hình trước khi chạy.';return null}
  return {...auth,model:model.value.trim()}
 }
